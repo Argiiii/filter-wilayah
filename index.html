@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filter Wilayah</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Inter',sans-serif; }
+    body { background:#f8fafc; color:#0f172a; }
+
+    .container { display:flex; height:100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      width:320px;
+      background:#fff;
+      padding:32px 24px;
+      border-right:1px solid #e5e7eb;
+    }
+
+    .logo { font-weight:700; margin-bottom:40px; }
+
+    .filter-title {
+      font-size:12px;
+      letter-spacing:2px;
+      color:#94a3b8;
+      margin-bottom:24px;
+    }
+
+    .form-group { margin-bottom:20px; }
+
+    .form-group label {
+      display:block;
+      font-size:12px;
+      font-weight:600;
+      color:#64748b;
+      margin-bottom:8px;
+    }
+
+    select {
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid #cbd5e1;
+      font-size:14px;
+    }
+
+    select:disabled { background:#f1f5f9; }
+
+    .btn-reset {
+      margin-top:20px;
+      width:100%;
+      padding:14px;
+      border-radius:14px;
+      border:2px solid #3b82f6;
+      background:transparent;
+      color:#1e40af;
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .btn-reset:hover {
+      background:#3b82f6;
+      color:#fff;
+    }
+
+    /* Main */
+    main {
+      flex:1;
+      padding:40px 60px;
+    }
+
+    .breadcrumb {
+      font-size:14px;
+      color:#64748b;
+      margin-bottom:80px;
+    }
+
+    .center-content { text-align:center; }
+
+    .section-label {
+      font-size:12px;
+      letter-spacing:3px;
+      color:#3b82f6;
+      margin-bottom:10px;
+    }
+
+    .big-text {
+      font-size:56px;
+      font-weight:800;
+      margin-bottom:40px;
+    }
+
+    .arrow {
+      font-size:22px;
+      color:#cbd5e1;
+      margin-bottom:40px;
+    }
+
+    @media(max-width:900px){
+      .container{flex-direction:column;}
+      .sidebar{width:100%; border-right:none; border-bottom:1px solid #e5e7eb;}
+      .big-text{font-size:36px;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="logo">Frontend Assessment</div>
+    <div class="filter-title">FILTER WILAYAH</div>
+
+    <div class="form-group">
+      <label>PROVINSI</label>
+      <select name="province" id="province">
+        <option value="">Pilih Provinsi</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>KOTA / KABUPATEN</label>
+      <select name="regency" id="regency" disabled>
+        <option value="">Pilih Kota/Kabupaten</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>KECAMATAN</label>
+      <select name="district" id="district" disabled>
+        <option value="">Pilih Kecamatan</option>
+      </select>
+    </div>
+
+    <button class="btn-reset" id="resetBtn">RESET</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="breadcrumb">Indonesia</div>
+
+    <div class="center-content">
+      <div>
+        <div class="section-label">PROVINSI</div>
+        <div class="big-text" id="textProvince">-</div>
+      </div>
+
+      <div class="arrow">↓</div>
+
+      <div>
+        <div class="section-label">KOTA / KABUPATEN</div>
+        <div class="big-text" id="textRegency">-</div>
+      </div>
+
+      <div class="arrow">↓</div>
+
+      <div>
+        <div class="section-label">KECAMATAN</div>
+        <div class="big-text" id="textDistrict">-</div>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+/* ================= DATA ================= */
+
+const provinces = [
+  { id: 1, name: "Kepulauan Riau" },
+  { id: 2, name: "DKI Jakarta" },
+  { id: 3, name: "Bali" }
+];
+
+const regencies = [
+  { id: 1, name: "Batam", province_id: 1 },
+  { id: 2, name: "Tanjung Pinang", province_id: 1 },
+  { id: 3, name: "Jakarta Selatan", province_id: 2 },
+  { id: 4, name: "Jakarta Barat", province_id: 2 },
+  { id: 5, name: "Denpasar", province_id: 3 },
+  { id: 6, name: "Badung", province_id: 3 }
+];
+
+const districts = [
+  { id: 1, name: "Batam Kota", regency_id: 1 },
+  { id: 2, name: "Batu Ampar", regency_id: 1 },
+  { id: 3, name: "Belakang Padang", regency_id: 1 },
+  { id: 4, name: "Bukit Bestari", regency_id: 2 },
+  { id: 5, name: "Tanjung Pinang Barat", regency_id: 2 },
+  { id: 6, name: "Tanjung Pinang Kota", regency_id: 2 },
+  { id: 7, name: "Kebayoran Baru", regency_id: 3 },
+  { id: 8, name: "Kebayoran Lama", regency_id: 3 },
+  { id: 9, name: "Cilandak", regency_id: 3 },
+  { id: 10, name: "Kebon Jeruk", regency_id: 4 },
+  { id: 11, name: "Tamansari", regency_id: 4 },
+  { id: 12, name: "Grogol Petamburan", regency_id: 4 },
+  { id: 13, name: "Denpasar Selatan", regency_id: 5 },
+  { id: 14, name: "Denpasar Barat", regency_id: 5 },
+  { id: 15, name: "Denpasar Utara", regency_id: 5 },
+  { id: 16, name: "Kuta", regency_id: 6 },
+  { id: 17, name: "Kuta Selatan", regency_id: 6 },
+  { id: 18, name: "Kuta Utara", regency_id: 6 }
+];
+
+/* ================= ELEMENT ================= */
+
+const provinceSelect = document.getElementById("province");
+const regencySelect = document.getElementById("regency");
+const districtSelect = document.getElementById("district");
+const breadcrumb = document.querySelector(".breadcrumb");
+
+const textProvince = document.getElementById("textProvince");
+const textRegency = document.getElementById("textRegency");
+const textDistrict = document.getElementById("textDistrict");
+
+/* ================= INIT ================= */
+
+function initProvince() {
+  provinces.forEach(p => {
+    provinceSelect.innerHTML += 
+      `<option value="${p.id}">${p.name}</option>`;
+  });
+}
+
+/* ================= UPDATE FUNCTIONS ================= */
+
+function updateRegency(provinceId) {
+  regencySelect.innerHTML = `<option value="">Pilih Kota/Kabupaten</option>`;
+  districtSelect.innerHTML = `<option value="">Pilih Kecamatan</option>`;
+  districtSelect.disabled = true;
+
+  if (!provinceId) {
+    regencySelect.disabled = true;
+    return;
+  }
+
+  regencySelect.disabled = false;
+
+  regencies
+    .filter(r => r.province_id == provinceId)
+    .forEach(r => {
+      regencySelect.innerHTML += 
+        `<option value="${r.id}">${r.name}</option>`;
+    });
+}
+
+function updateDistrict(regencyId) {
+  districtSelect.innerHTML = `<option value="">Pilih Kecamatan</option>`;
+
+  if (!regencyId) {
+    districtSelect.disabled = true;
+    return;
+  }
+
+  districtSelect.disabled = false;
+
+  districts
+    .filter(d => d.regency_id == regencyId)
+    .forEach(d => {
+      districtSelect.innerHTML += 
+        `<option value="${d.id}">${d.name}</option>`;
+    });
+}
+
+function updateDisplay() {
+  const prov = provinces.find(p => p.id == provinceSelect.value);
+  const reg = regencies.find(r => r.id == regencySelect.value);
+  const dist = districts.find(d => d.id == districtSelect.value);
+
+  textProvince.textContent = prov ? prov.name : "-";
+  textRegency.textContent = reg ? reg.name : "-";
+  textDistrict.textContent = dist ? dist.name : "-";
+
+  let bc = "Indonesia";
+  if (prov) bc += " > " + prov.name;
+  if (reg) bc += " > " + reg.name;
+  if (dist) bc += " > " + dist.name;
+
+  breadcrumb.textContent = bc;
+
+  localStorage.setItem("filterWilayah", JSON.stringify({
+    province: provinceSelect.value,
+    regency: regencySelect.value,
+    district: districtSelect.value
+  }));
+}
+
+/* ================= RESTORE ================= */
+
+function restoreState() {
+  const saved = JSON.parse(localStorage.getItem("filterWilayah"));
+  if (!saved) return;
+
+  if (saved.province) {
+    provinceSelect.value = saved.province;
+    updateRegency(saved.province);
+  }
+
+  if (saved.regency) {
+    regencySelect.value = saved.regency;
+    updateDistrict(saved.regency);
+  }
+
+  if (saved.district) {
+    districtSelect.value = saved.district;
+  }
+
+  updateDisplay();
+}
+
+/* ================= EVENTS ================= */
+
+provinceSelect.addEventListener("change", e => {
+  updateRegency(e.target.value);
+  regencySelect.value = "";
+  districtSelect.value = "";
+  updateDisplay();
+});
+
+regencySelect.addEventListener("change", e => {
+  updateDistrict(e.target.value);
+  districtSelect.value = "";
+  updateDisplay();
+});
+
+districtSelect.addEventListener("change", updateDisplay);
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  provinceSelect.value = "";
+  regencySelect.innerHTML = `<option value="">Pilih Kota/Kabupaten</option>`;
+  districtSelect.innerHTML = `<option value="">Pilih Kecamatan</option>`;
+  regencySelect.disabled = true;
+  districtSelect.disabled = true;
+
+  localStorage.removeItem("filterWilayah");
+  updateDisplay();
+});
+
+/* ================= RUN ================= */
+
+initProvince();
+restoreState();
+updateDisplay();
+</script>
+
+</body>
+</html>
